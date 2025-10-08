@@ -6,12 +6,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     :root { --brand:#2F5597; --ink:#0f172a; --sub:#475569; --card:#ffffff; --bg:#f6f7fb; --border:#e5e7eb; }
+
+    /* Reset & base */
+    * { box-sizing:border-box }
     html,body{height:100%}
     body{
       margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans Bengali','Hind Siliguri',sans-serif;
-      background:var(--bg); color:var(--ink); display:flex; align-items:center; justify-content:center; padding:24px;
+      background:var(--bg); color:var(--ink);
     }
-    .wrap{width:100%; max-width:760px}
+    a { color:inherit; text-decoration:none }
+
+    /* Navbar */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:#fff; border-bottom:1px solid var(--border);
+      box-shadow:0 2px 10px rgba(0,0,0,.04);
+    }
+    .nav-inner{
+      max-width:980px; margin:0 auto; padding:10px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .nav-brand{display:flex; align-items:center; gap:10px}
+    .nav-logo{height:32px; width:auto}
+    .nav-title{font-weight:800; letter-spacing:.3px}
+    .nav-links{display:flex; gap:12px; align-items:center}
+    .nav-link{
+      padding:8px 10px; border-radius:10px; font-weight:600; color:#1f2937;
+    }
+    .nav-link:hover{ background:#eef2ff; color:#111827 }
+    .nav-cta{
+      background:var(--brand); color:#fff; font-weight:700; padding:9px 12px; border-radius:10px;
+    }
+
+    /* Mobile menu (simple) */
+    .nav-menu-btn { display:none; background:#eef2ff; border:1px solid #dbeafe; padding:8px 10px; border-radius:10px; font-weight:700 }
+    #menuToggle { display:none }
+    @media (max-width:720px){
+      .nav-inner{ flex-wrap:wrap }
+      .nav-links{ display:none; width:100% }
+      #menuToggle:checked + .nav-menu-btn + .nav-links{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding-bottom:10px }
+      .nav-menu-btn{ display:inline-block }
+    }
+
+    /* Page */
+    .wrap{width:100%; max-width:980px; margin:0 auto; padding:24px 16px}
     .card{
       background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px;
       box-shadow:0 6px 18px rgba(0,0,0,.06);
@@ -22,26 +60,57 @@
     .subtitle{color:var(--sub); margin-top:2px}
     .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
     .tile{
-      display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border);
+      display:block; color:inherit; background:#fff; border:1px solid var(--border);
       border-radius:14px; padding:16px; transition:transform .06s ease, box-shadow .06s ease, border-color .06s ease;
     }
     .tile:hover{ transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,0,0,.08); border-color:#d1d5db }
     .tile h3{ margin:0 0 6px 0; font-size:16px }
     .tile p { margin:0; color:var(--sub); font-size:14px }
-    .footer{margin-top:14px; color:var(--sub); font-size:12.5px}
     .btn{
       display:inline-block; margin-top:10px; background:var(--brand); color:#fff; font-weight:700;
-      padding:10px 14px; border-radius:10px; text-decoration:none
+      padding:10px 14px; border-radius:10px;
     }
+    .footer{margin-top:14px; color:var(--sub); font-size:12.5px}
+
     @media (max-width:640px){ .grid{grid-template-columns:1fr} .logo{height:48px} }
   </style>
 </head>
 <body>
-  <div class="wrap">
+
+  <!-- Top Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <!-- Put your logo in docs/assets/logo.png -->
+        <img class="nav-logo" src="./assets/logo.png" alt="Farm50 Agro">
+        <div class="nav-title">Farm50 Agro</div>
+      </div>
+
+      <!-- Mobile toggle -->
+      <input type="checkbox" id="menuToggle">
+      <label class="nav-menu-btn" for="menuToggle">Menu</label>
+
+      <!-- Links -->
+      <div class="nav-links">
+        <a class="nav-link" href="./">Home</a>
+        <!-- If you use separate pages in this repo that embed your Apps Script in an iframe: -->
+        <a class="nav-link" href="https://farm50agro.github.io/receipts">Payments</a>
+        <a class="nav-link" href="https://farm50agro.github.io/announcements">Announcements</a>
+        <!-- Or if you want to link directly to the Apps Script web app with mode flags:
+        <a class="nav-link" href="https://script.google.com/macros/s/AKfycby.../exec?mode=payments">Payments</a>
+        <a class="nav-link" href="https://script.google.com/macros/s/AKfycby.../exec?mode=announce">Announcements</a>
+        -->
+        <a class="nav-cta" href="mailto:farm50.agro@gmail.com">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main class="wrap">
     <div class="card">
       <div class="brand">
-        <!-- Optional: replace src with your logo URL (or remove <img> if not needed) -->
-        <img class="logo" src="https://via.placeholder.com/120x120.png?text=F50" alt="Farm50 Agro">
+        <!-- Use the same local logo here -->
+        <img class="logo" src="./assets/logo.png" alt="Farm50 Agro">
         <div>
           <div class="title">Farm50 Agro — Dashboard</div>
           <div class="subtitle">Choose what you want to do</div>
@@ -66,6 +135,7 @@
         Tip: Bookmark this page. You can also share the direct links to each section.
       </div>
     </div>
-  </div>
+  </main>
+
 </body>
 </html>
