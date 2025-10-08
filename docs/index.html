@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Farm50 Agro — Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --brand:#2F5597; --ink:#0f172a; --sub:#475569; --card:#ffffff; --bg:#f6f7fb; --border:#e5e7eb; }
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans Bengali','Hind Siliguri',sans-serif;
+      background:var(--bg); color:var(--ink); display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .wrap{width:100%; max-width:760px}
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px;
+      box-shadow:0 6px 18px rgba(0,0,0,.06);
+    }
+    .brand{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+    .logo{height:56px}
+    .title{font-weight:800; font-size:22px; letter-spacing:.3px}
+    .subtitle{color:var(--sub); margin-top:2px}
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+    .tile{
+      display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border);
+      border-radius:14px; padding:16px; transition:transform .06s ease, box-shadow .06s ease, border-color .06s ease;
+    }
+    .tile:hover{ transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,0,0,.08); border-color:#d1d5db }
+    .tile h3{ margin:0 0 6px 0; font-size:16px }
+    .tile p { margin:0; color:var(--sub); font-size:14px }
+    .footer{margin-top:14px; color:var(--sub); font-size:12.5px}
+    .btn{
+      display:inline-block; margin-top:10px; background:var(--brand); color:#fff; font-weight:700;
+      padding:10px 14px; border-radius:10px; text-decoration:none
+    }
+    @media (max-width:640px){ .grid{grid-template-columns:1fr} .logo{height:48px} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="brand">
+        <!-- Optional: replace src with your logo URL (or remove <img> if not needed) -->
+        <img class="logo" src="https://via.placeholder.com/120x120.png?text=F50" alt="Farm50 Agro">
+        <div>
+          <div class="title">Farm50 Agro — Dashboard</div>
+          <div class="subtitle">Choose what you want to do</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <a class="tile" href="https://farm50agro.github.io/receipts">
+          <h3>Payments & Receipts</h3>
+          <p>Add payments, send email receipts, view recent receipts.</p>
+          <span class="btn">Open</span>
+        </a>
+
+        <a class="tile" href="https://farm50agro.github.io/announcements">
+          <h3>Announcements</h3>
+          <p>Send a notice to all members (BCC) in one go.</p>
+          <span class="btn">Open</span>
+        </a>
+      </div>
+
+      <div class="footer">
+        Tip: Bookmark this page. You can also share the direct links to each section.
+      </div>
+    </div>
+  </div>
+</body>
+</html>
